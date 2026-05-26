@@ -1,0 +1,37 @@
+import { useContext } from 'react';
+import { Legend, Pie, PieChart, Tooltip } from 'recharts';
+import { InstalledAppContext } from '../../Context/InstalledAppContext';
+import UseData from '../../Hooks/UseData';
+const DashBoard = () => {
+    const {installedApp}=useContext(InstalledAppContext);
+    const {apps}=UseData();
+    const data = [
+  { name: 'Installed', value: installedApp.length, fill: '#0088FE' },
+  { name: 'Uninstalled', value: apps.length-installedApp.length, fill: '#00C49F' },
+ ];
+
+    return (
+        <div className='flex justify-center items-center flex-col mt-3'>
+            <h2 className='font-semibold text-3xl mb-16 text-center'>Installed and nninstalled apps</h2>
+             <PieChart style={{ width: '100%', maxWidth: '500px', maxHeight: '80vh', aspectRatio: 1 }} responsive>
+      <Pie
+        data={data}
+        innerRadius="80%"
+        outerRadius="100%"
+        // Corner radius is the rounded edge of each pie slice
+        cornerRadius="50%"
+        fill="#8884d8"
+        // padding angle is the gap between each pie slice
+        paddingAngle={5}
+        dataKey="value"
+        isAnimationActive={true}
+      />
+
+    <Legend></Legend> 
+    <Tooltip></Tooltip>
+    </PieChart>           
+        </div>
+    );
+};
+
+export default DashBoard;
